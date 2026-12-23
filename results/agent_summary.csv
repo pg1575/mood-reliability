@@ -1,0 +1,4 @@
+way of use,false reports on noise,real changes found,right answers
+On its own,18 (70% to 97%),20 (84% to 100%),22 (40% to 69%)
+Warned about chance,0 (0% to 16%),11 (34% to 74%),31 (62% to 88%)
+Agent with the reliability tool,0 (0% to 16%),18 (70% to 97%),38 (83% to 99%)
