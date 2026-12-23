@@ -13,6 +13,8 @@ Daily mood charts average the sentiment of social media posts. With few posts a 
 This project measures how much of that movement is real, shows that a generative AI model invents stories about the rest,
 and builds an AI agent that checks the data before it speaks.
 
+<p align="center"><img src="docs/page.png" width="900" alt="The web page with 15 posts a day, where the curve and the letters shake, and with 1,905 posts a day, where both are calm"></p>
+
 <p align="center"><img src="figures/Fig7.png" width="760" alt="Right and wrong answers of the AI model on its own, warned about chance, and as an agent with the reliability tool"></p>
 
 ## What we found
@@ -28,6 +30,18 @@ and builds an AI agent that checks the data before it speaks.
 
 <p align="center"><img src="figures/Fig6.png" width="720" alt="Posts per day needed for a reliable daily curve, in general and for eight topics"></p>
 
+## The web page
+
+Open [`docs/index.html`](docs/index.html) in any browser. It is one file and needs no server and no installation.
+
+- **Add posts** with a slider and watch the noise settle, or draw other posts from the same days and see whether the curve survives.
+- **Browse the 40 real curves** with their reliability and the posts that each one would need.
+- **Guess which charts are noise** and compare your answers with the AI model's, chart by chart.
+- **Check your own CSV file.** It never leaves your computer.
+
+The page uses the same formulas as `reliability.py`. After a new analysis, `python web_page.py results docs/index.html` refreshes its numbers.
+To put the page online once the repository is public, go to Settings > Pages and deploy from the branch `main`, folder `/docs`.
+
 ## How the agent works
 
 <p align="center"><img src="figures/Fig2.png" width="680" alt="The agent calls a reliability tool, then explains the change or holds back"></p>
@@ -39,7 +53,7 @@ and builds an AI agent that checks the data before it speaks.
 
 ## Check your own data
 
-One row per post, with a date and a numeric score:
+Use the web page, or the command line. One row per post, with a date and a numeric score:
 
 ```bash
 pip install -r requirements.txt
@@ -102,6 +116,7 @@ Then delete `raw_posts/` and `raw.parquet`. The script never stores readable aut
 | `agent_experiment.py`, `agent_analysis.py` | The generative and agentic AI test |
 | `embed.py`, `emotion_model.py` | Transformer mood scores |
 | `figures.py` | Figures |
+| `docs/index.html`, `web_page.py` | The web page, and the script that refreshes its numbers |
 | `collect_bluesky.py`, `collect_with_login.py` | Data collection |
 | `results/` | Post-level scores, result tables and every answer of the AI model |
 | `docs/literature_search_log.csv` | Database searches for related work, with hit counts |
@@ -119,4 +134,6 @@ One platform, English posts, at most 100 posts per topic and day, one small AI m
 
 ## Authors
 
-Prakarsh Goel and Dipika Jain. Manuscript in preparation. Claude (Anthropic) was used to help write the code.
+Prakarsh Goel, Geetesh Dalal and Dipika Jain. Manuscript in preparation. Claude (Anthropic) was used to help write the code.
+
+The page is set in [Archivo](https://github.com/Omnibus-Type/Archivo) (SIL Open Font License 1.1).
